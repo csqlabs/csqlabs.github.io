@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,500&family=Geist:wght@300;600&family=DM+Mono:wght@500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/tokens.css?v=12" />
 <link rel="stylesheet" href="css/base.css?v=13" />
-<link rel="stylesheet" href="css/main.css?v=29" />
+<link rel="stylesheet" href="css/main.css?v=35" />
 <script src="js/analytics.js?v=1"></script>
 </head>
 <body>
@@ -766,6 +766,38 @@
     </div>
   </section>
 
+  <!-- ========================= GENAI SLOP VIDEO ======================= -->
+  <section class="section slop-video" id="slop-video" data-name="Slide 16:9 - 1" aria-label="GenAI slop video">
+    <div class="slop-video__stage" data-component="slop-video">
+      <video
+        class="slop-video__media"
+        src="videos/serifo-ai-slop.mp4?v=2"
+        poster="images/serifo-ai-slop-poster.jpg"
+        muted
+        loop
+        playsinline
+        preload="auto"
+        controlslist="nodownload"
+        disablepictureinpicture
+        oncontextmenu="return false;"
+      ></video>
+
+      <div class="slop-video__overlay" role="button" tabindex="0" aria-label="Play full video with sound">
+        <div class="container slop-video__header">
+          <h2 class="h2 slop-video__title">
+            GenAI slop has become the <span class="italic-accent">new risk</span> affecting the world’s businesses.
+          </h2>
+        </div>
+
+        <span class="slop-video__play" aria-hidden="true">
+          <svg class="slop-video__play-icon" width="24" height="28" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26.5 13.4019C28.5 14.5566 28.5 17.4434 26.5 18.5981L4.75 31.1554C2.75 32.3101 0.25 30.8668 0.25 28.5574L0.25 3.44263C0.25 1.13323 2.75 -0.310143 4.75 0.844558L26.5 13.4019Z" fill="currentColor"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </section>
+
   <!-- ========================= STATS (Thira) ========================== -->
   <section class="section stats" data-name="Desktop - 111">
     <div class="container">
@@ -1242,6 +1274,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=17"></script>
+<script src="js/main.js?v=21"></script>
 </body>
 </html>
