@@ -12,30 +12,12 @@
      block. Pages that open on white (articles, the policies) have none of
      these and carry .site-header--static-solid in the markup instead. */
   var hero = document.querySelector(".hero, .careers-hero");
-  var footer = document.querySelector(".site-footer");
-  var slopSection = document.querySelector(".slop-video");
   if (header && hero) {
     var applyHeaderState = function () {
       var threshold = hero.offsetHeight - header.offsetHeight;
       header.classList.toggle("site-header--solid", window.scrollY > threshold);
-
-      /* Hide the sticky header while scrolling through the GenAI slop video
-         section (so it doesn't obstruct the video or its headline) and once
-         the footer scrolls into view. */
-      var hideForVideo = false;
-      if (slopSection) {
-        var vRect = slopSection.getBoundingClientRect();
-        hideForVideo = vRect.top <= window.innerHeight * 0.35 && vRect.bottom > header.offsetHeight;
-      }
-      var hideForFooter = false;
-      if (footer) {
-        var fRect = footer.getBoundingClientRect();
-        hideForFooter = fRect.top < window.innerHeight && fRect.bottom > 0;
-      }
-      header.classList.toggle("site-header--hidden", hideForVideo || hideForFooter);
     };
     window.addEventListener("scroll", applyHeaderState, { passive: true });
-    window.addEventListener("resize", applyHeaderState, { passive: true });
     /* Defer the initial check past first paint — reading window.scrollY
        synchronously here can race the browser's own scroll-restoration on
        reload (it can momentarily report a stale non-zero value before
@@ -43,7 +25,13 @@
        and correct it), which would wrongly latch the header solid. */
     window.addEventListener("pageshow", applyHeaderState);
     requestAnimationFrame(function () { requestAnimationFrame(applyHeaderState); });
-  } else if (header && footer && "IntersectionObserver" in window) {
+  }
+
+  /* Hide the fixed header once the footer scrolls into view — otherwise
+     it keeps floating over the footer's own nav links for the rest of
+     the scroll. */
+  var footer = document.querySelector(".site-footer");
+  if (header && footer && "IntersectionObserver" in window) {
     var footerIo = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -972,144 +960,5 @@
     window.addEventListener("resize", updateCarouselState, { passive: true });
     window.addEventListener("pageshow", updateCarouselState);
     requestAnimationFrame(updateCarouselState);
-  }
-
-  /* -------------------------------------------------------------------- */
-  /* GenAI Slop inline video showcase (Figma node 1693:3288)              */
-  /* Video file starts directly at 00:00:02:08 (after Serifo logo card).  */
-  /* Auto-plays muted when scrolled into view, pauses when out of view,   */
-  /* and clicking anywhere plays the full clip from start with sound.     */
-  /* -------------------------------------------------------------------- */
-  var slopStage = document.querySelector('[data-component="slop-video"]');
-  if (slopStage) {
-    var slopVideo = slopStage.querySelector(".slop-video__media");
-    var slopOverlay = slopStage.querySelector(".slop-video__overlay");
-    var isFullMode = false;
-    var isInView = false;
-    var hoverTimer = null;
-
-    var showHoverOverlay = function () {
-      if (!isFullMode) return;
-      slopStage.classList.add("is-controls-visible");
-      if (hoverTimer) clearTimeout(hoverTimer);
-      if (slopVideo && !slopVideo.paused) {
-        hoverTimer = setTimeout(function () {
-          slopStage.classList.remove("is-controls-visible");
-        }, 2500);
-      }
-    };
-
-    var hideHoverOverlay = function () {
-      if (hoverTimer) clearTimeout(hoverTimer);
-      if (slopVideo && slopVideo.paused && isFullMode) {
-        slopStage.classList.add("is-controls-visible");
-      } else {
-        slopStage.classList.remove("is-controls-visible");
-      }
-    };
-
-    slopStage.addEventListener("mouseenter", showHoverOverlay);
-    slopStage.addEventListener("mousemove", showHoverOverlay);
-    slopStage.addEventListener("mouseleave", hideHoverOverlay);
-
-    slopStage.addEventListener("contextmenu", function (event) {
-      event.preventDefault();
-    });
-
-    var tryPlayPreview = function () {
-      if (!slopVideo || isFullMode || !isInView) return;
-      slopVideo.muted = true;
-      slopVideo.defaultMuted = true;
-      slopVideo.setAttribute("muted", "");
-      var playPromise = slopVideo.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(function () {});
-      }
-    };
-
-    if (slopVideo) {
-      slopVideo.addEventListener("canplay", function () {
-        if (!isFullMode && isInView && slopVideo.paused) {
-          tryPlayPreview();
-        }
-      });
-
-      slopVideo.addEventListener("pause", function () {
-        if (isFullMode) {
-          if (hoverTimer) clearTimeout(hoverTimer);
-          slopStage.classList.add("is-controls-visible");
-        }
-      });
-
-      slopVideo.addEventListener("play", function () {
-        if (isFullMode) {
-          showHoverOverlay();
-        }
-      });
-
-      slopVideo.addEventListener("ended", function () {
-        if (isFullMode) {
-          isFullMode = false;
-          if (hoverTimer) clearTimeout(hoverTimer);
-          slopStage.classList.remove("is-playing", "is-controls-visible");
-          slopVideo.controls = false;
-          slopVideo.loop = true;
-          slopVideo.muted = true;
-          try {
-            slopVideo.currentTime = 0;
-          } catch (e) {}
-          if (isInView) {
-            tryPlayPreview();
-          }
-        }
-      });
-    }
-
-    var startFullPlayback = function (event) {
-      if (event) event.preventDefault();
-      if (!slopVideo || isFullMode) return;
-      isFullMode = true;
-      slopStage.classList.add("is-playing");
-      slopVideo.loop = false;
-      slopVideo.muted = false;
-      slopVideo.volume = 1;
-      slopVideo.controls = true;
-      try {
-        slopVideo.currentTime = 0;
-      } catch (e) {}
-      var playPromise = slopVideo.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(function () {});
-      }
-    };
-
-    if (slopOverlay) {
-      slopOverlay.addEventListener("click", startFullPlayback);
-      slopOverlay.addEventListener("keydown", function (event) {
-        if (event.key === "Enter" || event.key === " ") {
-          startFullPlayback(event);
-        }
-      });
-    }
-
-    if (slopVideo && "IntersectionObserver" in window) {
-      var slopIo = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            isInView = entry.isIntersecting;
-            if (entry.isIntersecting) {
-              if (!isFullMode) {
-                tryPlayPreview();
-              }
-            } else {
-              /* Pause whenever scrolled out of frame (both preview & full mode) */
-              slopVideo.pause();
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
-      slopIo.observe(slopStage);
-    }
   }
 })();

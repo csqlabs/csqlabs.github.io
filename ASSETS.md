@@ -38,8 +38,6 @@ These were built from the actual exported SVG paths via the Figma MCP asset endp
 | `images/tile-customer-experience-graphic.svg` | Triple hexagon/wave repeat | "Customer Experience" tile background |
 | `images/tile-social-diligence-graphic.svg` | Mirrored tree/plant silhouette pair | "Social Diligence" tile background |
 | `images/stats-decoration-graphic.svg` | Large decorative network/line illustration (~350 segments) | Navy "Thira" stats band, top-right decoration |
-| `videos/serifo-ai-slop.mp4` | 16:9 "GenAI slop" video showcase (trimmed to start at `00:00:02:08` after the logo card and before the trailing black frames, remuxed with `-movflags +faststart`) | `.slop-video` section between Offerings and Stats |
-| `images/serifo-ai-slop-poster.jpg` | 1080p poster frame extracted at `00:00:02:08` | `.slop-video__media` `<video poster>` |
 
 ## ⚠️ Flagged approximation
 
