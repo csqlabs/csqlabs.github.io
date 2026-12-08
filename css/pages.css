@@ -288,6 +288,32 @@
   white-space: nowrap;
 }
 
+/* Multi-column legal tables (e.g. DPA Annex A / Annex D): allow wrapped
+   headers, even cell padding, and subtle grid rules while keeping the
+   two-column key/value .legal__table above unchanged for cookies.html. */
+.legal__table--grid th,
+.legal__table--grid td {
+  padding: var(--gap-xxs) var(--gap-xs);
+  border: 0.5px solid rgba(85, 0, 0, 0.2);
+  vertical-align: top;
+}
+.legal__table--grid th {
+  width: auto;
+  padding-right: var(--gap-xs);
+  white-space: normal;
+  background: rgba(85, 0, 0, 0.04);
+}
+.legal__table--grid td p + p,
+.legal__table--grid th p + p {
+  margin-top: var(--gap-xxs);
+}
+.legal__table--grid td p,
+.legal__table--grid th p {
+  margin-top: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
 /* Table of contents: mono/uppercase like the rest of the site's index-y
    type, and unmarked — the entries are numbered in their own text. */
 .legal__toc { padding-left: 0; gap: var(--gap-xs); }
