@@ -328,9 +328,10 @@
 .legal__toc a:hover,
 .legal__toc a:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
 
-/* ---- Related articles (reuses the .articles/.article-card component
+/* ---- Related articles (reuses the .articles/.article-card carousel
    from the landing page's Articles section, just retitled) ---- */
 .related-articles { background: var(--color-white); padding-block: var(--article-block-gap); }
+.related-articles .container { container-type: inline-size; }
 .related-articles__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gap-md); color: var(--color-maroon); }
 /* Desktop only, for the same reason as .articles__divider in main.css: this
    block reuses .article-card, which is top-bordered while stacked, so on a
@@ -345,7 +346,7 @@
     flex-direction: row;
     align-items: stretch;
   }
-  .related-articles .article-card:last-child {
+  .related-articles__list .article-card:last-child {
     padding-inline-end: 0;
   }
 }
